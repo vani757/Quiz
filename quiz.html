@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Quiz Application</title>
+        <style>
+            body {
+                background-color: black;
+                font-family: Arial, sans-serif;
+                color: white;
+            }
+
+            h1 {
+                color: rgb(81, 40, 207);
+            }
+
+            label {
+                display: block;
+                margin: 6px 0;
+                cursor: pointer;
+                color: white;
+            }
+
+            .quiz-container {
+                background-color: rgb(184, 71, 184);
+                /* nice purple */
+                max-width: 700px;
+                margin: 20px auto;
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            }
+
+            h1,
+            h2 {
+                margin-bottom: 10px;
+            }
+
+            label {
+                margin-left: 10px;
+            }
+
+            label:hover {
+                color: rgb(81, 40, 207);
+            }
+
+            #score {
+                font-size: 20px;
+                margin-top: 20px;
+            }
+
+            button {
+                background-color: rgb(81, 40, 207);
+                color: white;
+                border: none;
+                padding: 12px 25px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: transform 0.2s, background-color 0.2s;
+            }
+
+            button:hover {
+                background-color: rgb(100, 60, 230);
+                transform: scale(1.05);
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <div class="quiz-container">
+            <h1>Let's DO This Quiz Together!</h1>
+            <form id="quiz-form">
+
+                <h2>1. What is the capital of India?</h2>
+                <label><input type="radio" name="q1" value="0"> Mumbai</label>
+                <label><input type="radio" name="q1" value="1"> Delhi</label>
+                <label><input type="radio" name="q1" value="0"> Bangalore</label>
+                <label><input type="radio" name="q1" value="0"> Kolkata</label>
+
+                <h2>2. Which is the largest continent in the world?</h2>
+                <label><input type="radio" name="q2" value="1"> Asia</label>
+                <label><input type="radio" name="q2" value="0"> South America</label>
+                <label><input type="radio" name="q2" value="0"> Antarctica</label>
+                <label><input type="radio" name="q2" value="0"> Africa</label>
+
+                <h2>3. What is the national animal of India?</h2>
+                <label><input type="radio" name="q3" value="0"> Bear</label>
+                <label><input type="radio" name="q3" value="1"> Royal Bengal Tiger</label>
+                <label><input type="radio" name="q3" value="0"> Lion</label>
+                <label><input type="radio" name="q3" value="0"> Fox</label>
+
+                <h2>4. What is the chemical symbol of water?</h2>
+                <label><input type="radio" name="q4" value="0"> H2</label>
+                <label><input type="radio" name="q4" value="1"> H2O</label>
+                <label><input type="radio" name="q4" value="0"> O2</label>
+                <label><input type="radio" name="q4" value="0"> HO</label>
+
+                <h2>5. Which organ is responsible for pumping blood in the human body?</h2>
+                <label><input type="radio" name="q5" value="0"> Liver</label>
+                <label><input type="radio" name="q5" value="0"> Kidney</label>
+                <label><input type="radio" name="q5" value="0"> Lungs</label>
+                <label><input type="radio" name="q5" value="1"> Heart</label>
+
+                <h2>6. What does CPU stand for?</h2>
+                <label><input type="radio" name="q6" value="0"> Control Processing Unit</label>
+                <label><input type="radio" name="q6" value="0"> Control Panel Unit</label>
+                <label><input type="radio" name="q6" value="1"> Central Processing Unit</label>
+                <label><input type="radio" name="q6" value="0"> Central Progressing Unit</label>
+
+                <h2>7. Who wrote the Indian National Anthem?</h2>
+                <label><input type="radio" name="q7" value="0"> Bankim Chandra Chatterjee</label>
+                <label><input type="radio" name="q7" value="0"> Subhas Chandra Bose</label>
+                <label><input type="radio" name="q7" value="0"> Sarojini Naidu</label>
+                <label><input type="radio" name="q7" value="1"> Rabindranath Tagore</label>
+
+                <h2>8. Which planet is known as the Red Planet?</h2>
+                <label><input type="radio" name="q8" value="1"> Mars</label>
+                <label><input type="radio" name="q8" value="0"> Venus</label>
+                <label><input type="radio" name="q8" value="0"> Jupiter</label>
+                <label><input type="radio" name="q8" value="0"> Saturn</label>
+
+                <h2>9. How many players are there in a cricket team?</h2>
+                <label><input type="radio" name="q9" value="0"> 9</label>
+                <label><input type="radio" name="q9" value="0"> 10</label>
+                <label><input type="radio" name="q9" value="1"> 11</label>
+                <label><input type="radio" name="q9" value="0"> 12</label>
+
+                <h2>10. What is the largest ocean in the world?</h2>
+                <label><input type="radio" name="q10" value="0"> Atlantic Ocean</label>
+                <label><input type="radio" name="q10" value="1"> Pacific Ocean</label>
+                <label><input type="radio" name="q10" value="0"> Indian Ocean</label>
+                <label><input type="radio" name="q10" value="0"> Arctic Ocean</label>
+
+            </form>
+
+            <button onclick="submitAnswer()">Submit</button>
+            <p id="score">Score: 0</p>
+        </div>
+
+        <script>
+            function submitAnswer() {
+                let score = 0;
+
+                // Get all checked radio buttons
+                const answers = document.querySelectorAll("input[type='radio']:checked");
+
+                answers.forEach(answer => {
+                    if (answer.value === "1") {
+                        score++;
+                    }
+                });
+
+                document.getElementById("score").innerText = "Score: " + score;
+
+                // Optional: Disable all inputs after submitting
+                document.querySelectorAll("input[type='radio']").forEach(input => input.disabled = true);
+            }
+        </script>
+
+    </body>
+
+</html>
